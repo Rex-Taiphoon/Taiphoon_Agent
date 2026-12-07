@@ -78,6 +78,12 @@ QGCS 端適配見 [qgcs-adaptation-geofence.md](qgcs-adaptation-geofence.md)。
 並把 monitor 的 `--min-separation-m` 改為 1.5。手動設定圍籬的指令見介面文件
 [6.3 命令使用範例](taiphoon-agent-interface.md#63-命令使用範例)。
 
+圍籬的命令拒絕與飛行中更新另以三機腳本驗證（越界移動與編隊被拒絕、圍籬內移動、縮小圍籬後解散編隊、清除）：
+
+```bash
+bash AutoTest/scripts/geofence_behavior_sitl_validation.sh --compose-file AutoTest/scripts/compose.no-ssh-agent.yml
+```
+
 其他 SITL 自動驗收腳本見 [AutoTest/scripts/](../AutoTest/scripts/)。
 
 ## 啟動器的 dev 模式
