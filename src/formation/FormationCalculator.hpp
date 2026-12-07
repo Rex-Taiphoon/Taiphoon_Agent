@@ -5,7 +5,7 @@
  * @date 2026-07-29
  *
  * 不依賴 ROS2，僅執行編隊數學計算。
- * 由 MissionPlanner 節點在編隊控制迴圈中呼叫。
+ * 原由舊 MissionPlanner 節點呼叫；該節點已移除。
  */
 
 #pragma once

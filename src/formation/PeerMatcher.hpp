@@ -13,7 +13,7 @@
  * 4. 判斷 topic 名稱是否為 /uav_<N>_agent/state（向後相容）
  * 5. 比對已知與目前探索結果，找出已消失的 Agent
  *
- * 由 MissionPlanner 節點在 scan_peers_cb 中呼叫。
+ * 由 ego_swarm_planner 節點共用。
  */
 
 #pragma once
@@ -163,7 +163,7 @@ public:
     }
 
     // =====================================================================
-    // Topic-based 方法（向後相容，供 TrajectoryController 使用）
+    // Topic-based 方法（向後相容）
     // =====================================================================
 
     /**
