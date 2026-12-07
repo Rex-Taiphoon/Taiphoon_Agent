@@ -223,16 +223,7 @@ if(BUILD_TESTING)
   )
 
   if(TAIPHOON_BUILD_LEGACY_TESTS)
-    # 舊觀測式防撞與編隊模型不再接入現行 runtime。
-    ament_add_gtest(test_collision_safety_monitor
-      test/collision_safety_monitor_test.cpp
-      src/safety/CollisionSafetyMonitor.cpp
-    )
-
-    target_include_directories(test_collision_safety_monitor PRIVATE
-      ${CMAKE_CURRENT_SOURCE_DIR}/src
-    )
-
+    # 舊編隊模型不再接入現行 runtime。
     ament_add_gtest(test_formation_calculator
       test/formation_calculator_test.cpp
     )
@@ -267,17 +258,6 @@ if(BUILD_TESTING)
   target_include_directories(test_peer_matcher PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src
   )
-
-  if(TAIPHOON_BUILD_LEGACY_TESTS)
-    # 舊 waypoint planner 只在相容驗證時建置。
-    ament_add_gtest(test_trajectory_planner
-      test/trajectory_planner_test.cpp
-    )
-
-    target_include_directories(test_trajectory_planner PRIVATE
-      ${CMAKE_CURRENT_SOURCE_DIR}/src
-    )
-  endif()
 
   # EGO-Swarm 核心測試
   ament_add_gtest(test_ego_swarm_core

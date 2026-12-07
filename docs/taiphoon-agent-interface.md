@@ -54,8 +54,7 @@ Docker Desktop 模擬＋主機 QGCS 單播模式另會啟動 `dds_peer_relay`。
 Topic，只在本機容器 IP 綁定其他 Agent 的 DDS 單播埠段，把被 CycloneDDS 改寫成本機 IP 的同儕
 封包轉給對應 Agent 容器；實機與 Linux Docker Engine 不啟動。
 
-`mission_planner` 與 `trajectory_controller` 已由 EGO-Swarm 執行鏈取代；若舊程式仍
-存在，僅可作為純邏輯測試或過渡期間的非控制實作，不能再視為新的 PX4 控制資料流。
+`mission_planner` 與 `trajectory_controller` 已由 EGO-Swarm 執行鏈取代，原始碼已移除。
 
 ---
 
@@ -117,7 +116,7 @@ Topic，只在本機容器 IP 綁定其他 Agent 的 DDS 單播埠段，把被 C
   `active_plan_final_target_`；到達判斷、terminal hold 與 recovery 只使用 `Final Target`
 - `LocalObstacleMap`：PointCloud2 局部障礙物資料處理
 - `PeerTrajectoryTable`：同儕未來軌跡保存、timestamp sanity、freshness 與 expiration；ACTIVE 與 TERMINAL_HOLD 軌跡參與 planner，完成任務的終點由 heartbeat 保持佔位
-- `DeterministicPlanner`／`EgoSwarmPlanner`：保留既有純邏輯相容檔案；runtime 不組裝此 backend
+- `EgoSwarmPlanner`：保留既有純邏輯相容檔案；runtime 不組裝此 backend
 - `OptimizedEgoPlanner`：runtime 唯一使用的 pure C++ continuous control-point optimizer；失敗時 fail-closed HOLD／EmergencyBrake
 - `SpatiotemporalRouteInitializer`：只在 Local Goal + `FIXED_Z` 且直線 seed 受阻時執行 bounded `(North, East, time)` A*；結果只作 B-spline seed，不新增 ROS2 介面
 - `FormationReservationPlanner`：以 future `AgentTrajectory.start_time` 表示 reservation，不新增 ROS2 message

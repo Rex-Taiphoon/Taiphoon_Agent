@@ -50,7 +50,7 @@
 #### 委派範例
 
 ```text
-請以「系統架構與介面維護人員」角色檢查 src/formation/ 與 src/trajectory/ 的資料流。
+請以「系統架構與介面維護人員」角色檢查 src/formation/ 與 src/ego_swarm/ 的資料流。
 只讀取、不修改檔案，回報介面不一致、模組耦合與相容性風險。
 ```
 
@@ -229,7 +229,7 @@
 
 ### Never
 
-- 在 `MissionPlanner` 混入編隊數學與資料解析的不可測試邏輯。
+- 在 `ego_swarm_planner` 節點混入編隊數學與資料解析的不可測試邏輯。
 - 將缺失或過期的同儕資料當作有效位置。
 - 讓任務規劃器直接發布 PX4 控制 topic。
 
@@ -254,7 +254,7 @@
 
 - 檢查 waypoint 生成、到達時間與碰撞檢查邏輯。
 - 驗證安全邊界、過期同儕資料與非法座標的處理。
-- 比對 `TrajectoryController`、`TrajectoryPlanner` 與訊息定義。
+- 比對 `ego_swarm_planner`、`src/ego_swarm/` 純邏輯與訊息定義。
 - 僅在主代理明確指定範圍後，修改純邏輯測試或文件。
 
 #### 預設權限
@@ -291,7 +291,7 @@
 
 - 維持預設安全邊界至少 3 公尺，並以測試保護此保證。
 - 過濾離線、過期、NaN 或不完整的同儕資料。
-- 保持 `TrajectoryController` 只負責 ROS2 收發與驅動。
+- 保持 `ego_swarm_planner` 節點只負責 ROS2 收發與驅動。
 - 新增輸出型別或 Topic 時同步更新訊息、文件與測試。
 
 ### Ask first
@@ -307,8 +307,8 @@
 
 ### 對應模組與驗證責任
 
-- 主要對應：`src/trajectory/`、`msg/`。
-- 驗證：`TrajectoryPlanner` 單元測試、最小距離情境與多機 SITL 路徑驗證。
+- 主要對應：`src/ego_swarm/`、`msg/`。
+- 驗證：EGO-Swarm 單元測試、最小距離情境與多機 SITL 路徑驗證。
 
 ## 安全監控工程師
 

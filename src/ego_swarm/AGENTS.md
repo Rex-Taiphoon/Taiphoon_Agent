@@ -202,8 +202,7 @@ test/
 
 ## 禁止事項
 
-- 不重新啟用 legacy `MissionPlanner`
-- 不重新啟用 legacy `TrajectoryController`
+- 不重新加回已移除的 `MissionPlanner`、`TrajectoryController`
 - 不直接 copy 大段 upstream GPL implementation
 - 不把 ROS2 callback / topic logic 塞進 pure planner class
 - 不建立第二個 PX4 TrajectorySetpoint publisher

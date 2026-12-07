@@ -42,7 +42,7 @@ README 只保留使用者需要知道的行為；以下為完整規則與驗證�
 
 ## 單元測試選項
 
-預設單元測試只建置現行控制鏈與必要回歸；舊 FormationCalculator、waypoint planner 與觀測式防撞測試可由 `-DTAIPHOON_BUILD_LEGACY_TESTS=ON` 啟用，原始測試檔仍保留。
+預設單元測試只建置現行控制鏈與必要回歸；舊 FormationCalculator 測試可由 `-DTAIPHOON_BUILD_LEGACY_TESTS=ON` 啟用；舊 waypoint planner 與觀測式防撞的原始碼與測試已移除。
 
 ## 小場域三機驗證（Windows）
 
